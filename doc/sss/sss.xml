@@ -63,6 +63,7 @@
       it under the terms of the GNU General Public License as published by
       the Free Software Foundation; either version 2 of the License, or
       (at your option) any later version.
+</para>
       <para>
       The source code refers to the DocBook XML source files.  The
       object code refers to the generated HTML, PostScript, PDF, and
@@ -160,6 +161,14 @@ for <function>sqrt</function>, it is not clear what other mathematical
 	    causes &SISC; to revert to base 10.
 	  </para>
 	</listitem>
+	<listitem>
+	  <para><emphasis role="bold">6.5 - &SISC; currently returns
+          an environment from the <function>scheme-report-environment
+          </function> which contains 
+          four bindings not specified in &R5RS;, bindings which
+          are needed by &R5RS; syntactic keywords.
+         </emphasis></para>
+        </listitem>
 	<listitem>
 	  <para><emphasis role="bold">6.6.2 - &SISC; currently only
 	    warns when end-of-file is reached in
@@ -450,6 +459,6 @@ for <function>sqrt</function>, it is not clear what other mathematical
       </sect2>
     </sect1>
   </appendix>
-  &gfdl;
+  &gpl;
   &index;
 </book>
