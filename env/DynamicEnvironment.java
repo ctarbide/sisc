@@ -8,7 +8,7 @@ import sisc.io.*;
 public class DynamicEnvironment extends sisc.Util implements Cloneable {
 
     public SchemeInputPort in;
-    public OutputPort out;
+    public SchemeOutputPort out;
 
     public Value wind = FALSE; //top of wind stack
 
@@ -23,14 +23,14 @@ public class DynamicEnvironment extends sisc.Util implements Cloneable {
         this(System.in, System.out);
     }
 
-    public DynamicEnvironment(SchemeInputPort in, OutputPort out) {
+    public DynamicEnvironment(SchemeInputPort in, SchemeOutputPort out) {
         this.in = in;
         this.out = out;
     }
 
     public DynamicEnvironment(InputStream in, OutputStream out) {
         this(new SourceInputPort(new BufferedInputStream(in), liMessage(SISCB, "console")),
-             new OutputPort(new PrintWriter(out), true));
+             new StreamOutputPort(out, true));
     }
 
     public DynamicEnvironment copy() {
