@@ -8,10 +8,30 @@ public class EqHashtable extends Hashtable {
         super();
     }
 
-    protected Object makeKey(Value k) { return k; }
+    protected Object makeKey(Value k) { return new Key(k); }
 
-    protected Value getKey(Object o) { return (Value)o; }
+    protected Value getKey(Object o) { return ((Key)o).value(); }
 
+    public static class Key {
+
+        private Value key;
+
+        public Key(Value k) {
+            key = k;
+        }
+
+        public Value value() {
+            return key;
+        }
+
+        public boolean equals(Object o) {
+            return (o instanceof Key) && (key == ((Key)o).value());
+        }
+
+        public int hashCode() {
+            return System.identityHashCode(key);
+        }
+    }
 }
 
 /*
