@@ -30,7 +30,7 @@
  * may use your version of this file under either the MPL or the
  * GPL.
  *
- * $Id: TestR5RS.java,v 1.1 2004/03/26 11:11:53 sielenk Exp $
+ * $Id: TestR5RS.java,v 1.2 2004/05/15 14:02:18 sielenk Exp $
  *
  */
 
@@ -69,7 +69,7 @@ public class TestR5RS
         AppContext ctx = new AppContext();
         Context.register("main", ctx);
         interpreter = Context.enter("main");
-        
+
         REPL.loadHeap(
         	interpreter,
         	REPL.findHeap(
