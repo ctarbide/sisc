@@ -2,46 +2,25 @@ package sisc.io;
 
 import java.io.*;
 import sisc.*;
-import sisc.data.SchemeInputPort;
 import sisc.interpreter.*;
 
-public class StreamInputPort extends SchemeInputPort {
+public class StreamInputPort extends PushbackInputPort {
     protected InputStream r;
-    protected int pushback = -1;
 
     public StreamInputPort(InputStream in) {
         this.r=in;
     }
 
-    public int read() throws IOException {
-        int c=pushback;
-        if (pushback!=-1)
-            pushback=-1;
-        else 
-            c=r.read();
-
-        if (c==-1)
-            throw new EOFException();
-
-        return c;
-    }
-
-    public void pushback(int c) {
-        pushback=c;
+    public int readHelper() throws IOException {
+        return r.read();
     }
 
     public boolean ready() throws IOException {
         return r.available()>0;
     }
 
-    public int read(byte[] buff, int offs, 
-                    int count) throws IOException {
-        if (pushback!=-1) {
-            buff[offs]=(byte)pushback;
-            pushback=-1;
-            count--;
-            offs++;
-        }
+    public int readHelper(byte[] buff, int offs, 
+                          int count) throws IOException {
         return r.read(buff, offs, count);
     }
 
