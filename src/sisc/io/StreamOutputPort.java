@@ -3,7 +3,9 @@ package sisc.io;
 import java.io.IOException;
 import java.io.OutputStream;
 
-public class StreamOutputPort extends AutoflushOutputPort {
+public class StreamOutputPort
+    extends AutoflushOutputPort
+    implements BinaryOutputPort {
 
     public OutputStream out;
 
