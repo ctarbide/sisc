@@ -13,6 +13,10 @@ public class Quantity extends Value {
 	max_precision=(y==null ? 32 : Integer.parseInt(y));
     }
 
+    public static String reportLibraryType() {
+	return "Quantity-lib: 64 bit floating point";
+    }
+
     public final static BigInteger 
 	_BI_NEGONE=BigInteger.valueOf(-1),
 	_BI_ZERO = BigInteger.valueOf(0),
