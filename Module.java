@@ -37,8 +37,8 @@ import sisc.exprs.FreeReferenceExp;
 
 public abstract class Module extends NamedValue implements java.io.Serializable {
 
-    public abstract Symbol[] getModuleBindingNames();
-    public abstract Value getBindingValue(Symbol name) throws NoSuchMethodError;
+    public abstract Symbol[] getModuleBindingNames(Interpreter r);
+    public abstract Value getBindingValue(Interpreter r, Symbol name) throws NoSuchMethodError;
 
     public abstract String getModuleName();
     public abstract float getModuleVersion();
