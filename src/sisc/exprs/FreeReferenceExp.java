@@ -20,6 +20,7 @@ public class FreeReferenceExp extends Expression implements Immediate {
 
     public void eval(Interpreter r) throws ContinuationException {
         r.nxp=null;
+
         if (envLoc>=0) {
             r.acc=senv.lookup(envLoc);
         } else {

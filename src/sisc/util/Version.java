@@ -2,7 +2,7 @@ package sisc.util;
 
 public interface Version {
 
-    String VERSION = "1.8.7";
+    String VERSION = "1.9.0-alpha";
 
 }
 
