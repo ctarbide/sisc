@@ -42,7 +42,9 @@
    (lambda (m e)
      (let ([exception (make-exception m e)])
        (putprop 'last-exception '*debug* exception)
-       (print-exception exception (stack-trace-on-error))))))
+       (print-exception exception 
+			(stack-trace-on-error) 
+			(stack-trace-base))))))
 
 (define current-writer
   (make-parameter (lambda (v)
@@ -56,6 +58,9 @@
                           (print-shared #t)
                           (write v)
                           (print-shared ps))))))
+
+(define stack-trace-base 
+  (make-parameter #f))
 
 (define repl-prompt
   (make-config-parameter "replPrompt" (lambda (repl-depth)
@@ -125,7 +130,15 @@
                            (when handler (_signal-unhook! "INT" handler))
                            (throw m e))
                          (lambda () 
-                           (let ([val (eval exp (interaction-environment))])
+
+                           (let ([val 
+			   ; Set the stack trace base here, so that
+			   ; automatically printed stack traces needn't 
+			   ; include the REPL code
+				  (call/cc
+				   (lambda (k)
+				     (stack-trace-base k)
+				     (eval exp (interaction-environment))))])
                              (when handler (_signal-unhook! "INT" handler))
                              (if (not (void? val))
                                  (begin ((current-writer) val) (newline))))))
