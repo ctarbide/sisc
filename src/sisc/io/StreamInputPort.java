@@ -1,6 +1,7 @@
 package sisc.io;
 
-import java.io.*;
+import java.io.IOException;
+import java.io.InputStream;
 
 public class StreamInputPort
     extends PushbackInputPort
