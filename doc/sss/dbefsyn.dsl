@@ -1,4 +1,4 @@
-;; $Id: dbefsyn.dsl,v 1.2 2002/07/07 18:13:27 scgmille Exp $
+;; $Id: dbefsyn.dsl,v 1.3 2002/07/09 06:46:16 scgmille Exp $
 ;;
 ;; This file is part of the Modular DocBook Stylesheet distribution.
 ;; See ../README or http://www.berkshire.net/~norm/dsssl/
@@ -313,12 +313,25 @@
      (process-children))))
 
 (element methodparam
-  ($mono-seq$
-   (make sequence
-    (if (first-sibling?)
-        (empty-sosofo)
-	(literal " "))
-    (process-children))))
+  (let ((choice (attribute-string (normalize "choice")))
+        (rep (attribute-string (normalize "rep"))))
+    ($mono-seq$
+     (make sequence
+;       (if (first-sibling?)
+ ;          (empty-sosofo)
+           (literal " ");)
+       (if (equal? choice (normalize "opt"))
+           (literal "[")
+           (empty-sosofo))
+       (process-children)
+       (if (equal? choice (normalize "opt"))
+           (literal "]")
+           (empty-sosofo))
+       (if (equal? rep (normalize "repeat"))
+           (make sequence
+             (literal " ")
+             (literal "..."))
+           (empty-sosofo))))))
 
 (element parameter
   (process-children))
