@@ -5,6 +5,7 @@ import sisc.data.*;
 import sisc.interpreter.*;
 import sisc.ser.Serializer;
 import sisc.ser.Deserializer;
+import sisc.util.ExpressionVisitor;
 
 public class LetrecEval extends Expression {
 
@@ -29,6 +30,10 @@ public class LetrecEval extends Expression {
 
     public void deserialize(Deserializer s) throws IOException {
         body=s.readExpression();
+    }
+
+    public void visit(ExpressionVisitor v) {
+        v.visit(body);
     }
 }
 /*
