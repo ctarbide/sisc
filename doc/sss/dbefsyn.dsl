@@ -1,4 +1,4 @@
-;; $Id: dbefsyn.dsl,v 1.1 2002/07/03 00:35:03 scgmille Exp $
+;; $Id: dbefsyn.dsl,v 1.2 2002/07/07 18:13:27 scgmille Exp $
 ;;
 ;; This file is part of the Modular DocBook Stylesheet distribution.
 ;; See ../README or http://www.berkshire.net/~norm/dsssl/
@@ -315,9 +315,9 @@
 (element methodparam
   ($mono-seq$
    (make sequence
-;    (if (first-sibling?)
-	;(empty-sosofo)
-	(literal " ");)
+    (if (first-sibling?)
+        (empty-sosofo)
+	(literal " "))
     (process-children))))
 
 (element parameter
