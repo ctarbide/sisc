@@ -1,5 +1,5 @@
 /*
- * $Id: OptimisticHost.java,v 1.2 2004/12/01 20:33:07 scgmille Exp $
+ * $Id: OptimisticHost.java,v 1.3 2005/02/08 14:14:14 scgmille Exp $
  */
 package sisc.exprs.fp;
 
@@ -28,6 +28,7 @@ public interface OptimisticHost {
     public void alter(int uexpPosition, Expression replaceWith);
     
     public void setHosts();
+    
 }
 /*
  * The contents of this file are subject to the Mozilla Public

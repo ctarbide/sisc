@@ -1,5 +1,5 @@
 /*
- * $Id: OptimisticExpression.java,v 1.2 2004/12/01 20:33:07 scgmille Exp $
+ * $Id: OptimisticExpression.java,v 1.3 2005/02/08 14:14:14 scgmille Exp $
  */
 package sisc.exprs.fp;
 
@@ -11,7 +11,20 @@ package sisc.exprs.fp;
  */
 public interface OptimisticExpression {
 
+    /**
+     * Called to set up backward references to the hosts
+     * 
+     * @param host
+     * @param uexpPosition
+     */
     public void setHost(OptimisticHost host, int uexpPosition);
+    
+    /**
+     * Called to clear the safe expressions
+     *
+     */
+    public void dropSafe();
+
 }
 /*
  * The contents of this file are subject to the Mozilla Public
