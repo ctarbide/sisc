@@ -37,10 +37,15 @@ import sisc.ser.Deserializer;
 import java.io.IOException;
 
 public abstract class NamedValue extends Value {
-    public Symbol name;
+
+    protected Symbol name;
 
     public void setName(Symbol s) {
         name=s;
+    }
+
+    public Symbol getName() {
+        return name;
     }
 
     public String displayNamedOpaque(String type) {
