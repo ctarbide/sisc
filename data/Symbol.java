@@ -32,14 +32,11 @@
  */
 package sisc.data;
 
-import java.util.WeakHashMap;
 import java.io.*;
 import sisc.ser.Serializer;
 import sisc.ser.Deserializer;
 
-public class Symbol extends Value implements Singleton {
-
-    public static WeakHashMap memo=new WeakHashMap(100);
+public class Symbol extends Value {
 
     public static boolean caseSensitive;
 
@@ -48,22 +45,15 @@ public class Symbol extends Value implements Singleton {
     }
 
     public static Symbol intern(String str) {
-	synchronized(memo) {
-	    Symbol s=(Symbol)memo.get(str);
-	    if (s==null) {
-		s=new Symbol(str);
-		memo.put(str, s);
-	    }
-	    return s;
-	}
+        return MemoizedSymbol.intern(str);
     }
 
     public static Symbol get(String str) {
-	int l = str.length();
-	if (l>1 && str.charAt(0)=='|' && str.charAt(l-1) == '|')
-	    return intern(str.substring(1,l-1));
-	else
-	    return intern(caseSensitive ? str : str.toLowerCase());
+        int l = str.length();
+        if (l>1 && str.charAt(0)=='|' && str.charAt(l-1) == '|')
+            return intern(str.substring(1,l-1));
+        else
+            return intern(caseSensitive ? str : str.toLowerCase());
     }
 
     public String symval;
@@ -80,22 +70,13 @@ public class Symbol extends Value implements Singleton {
         return symval;
     }
 
+    public Symbol() {}
+
     public void serialize(Serializer s) throws IOException {
-	    s.writeBoolean(memo.containsKey(this));
         s.writeUTF(symval);
     }
 
     public void deserialize(Deserializer s) throws IOException {
-	    boolean memoized = s.readBoolean();
         symval = s.readUTF();
-    }
-
-    public Symbol() {}
-
-    public Value singletonValue() {
-        //this isn't quite correct; we should only do this when Symbol
-        //is memoized. The cleanest way of fixing this would be to
-        //create a sub class of Symbol for memoized symbols.
-        return intern(symval);
     }
 }
