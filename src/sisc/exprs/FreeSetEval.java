@@ -7,69 +7,60 @@ import sisc.ser.Serializer;
 import sisc.ser.Deserializer;
 import sisc.env.SymbolicEnvironment;
 import sisc.util.ExpressionVisitor;
+import sisc.util.FreeReference;
+import sisc.util.UndefinedVarException;
 
 public class FreeSetEval extends Expression {
-    public Symbol lhs;
-    private SymbolicEnvironment senv;
-    private transient int envLoc=-1;
 
-    public FreeSetEval(Symbol lhs, SymbolicEnvironment senv) {
-        this.lhs=lhs;
-        this.senv=senv;
+    private FreeReference ref;
+
+    public FreeSetEval(Symbol sym, SymbolicEnvironment senv) {
+        ref = new FreeReference(sym, senv);
     }
 
     public void eval(Interpreter r) throws ContinuationException {
-        if (envLoc>=0) {
-            senv.set(envLoc, r.acc);
-        } else {
-            //this is an optimization that ensures we short-circuit
-            //any DelegatingSymEnvs
-            senv = (SymbolicEnvironment)senv.asValue();
-            try {
-                envLoc=senv.getLoc(lhs);
-                senv.set(envLoc, r.acc);
-            } catch (ArrayIndexOutOfBoundsException np) {
-                //Variable is not bound.  Raise an error.
-                error(r, SETBANG, liMessage(SISCB,"unboundset", lhs.toString()));
-            }
-        }
-
-        updateName(r.acc, lhs);
-        
+        setValue(r, r.acc);
         r.acc=VOID;
         r.nxp=null;
     }
 
-    public Value express() {
-        return list(sym("FreeSet-eval"), lhs);
+    public void setValue(Interpreter r, Value v) throws ContinuationException {
+        try {
+            ref.setValue(v);
+        } catch (UndefinedVarException e) {
+            error(r, liMessage(SISCB,"undefinedvar", e.var));
+        }
     }
 
     public void serialize(Serializer s) throws IOException {
-        s.writeExpression(lhs);
-        s.writeSymbolicEnvironment(senv);
+        ref.serialize(s);
     }
 
-    public FreeSetEval() {}
+    public Value express() {
+        return list(sym("FreeSet-eval"), ref.getName());
+    }
 
-     public void deserialize(Deserializer s) throws IOException {
-         lhs=(Symbol)s.readExpression();
-         senv=s.readSymbolicEnvironment();
-         envLoc=-1;
+    public void deserialize(Deserializer s) throws IOException {
+        ref.deserialize(s);
+    }
+
+    public FreeSetEval() {
+        ref = new FreeReference();
     }
 
     public boolean equals(Object o) {
         if (!(o instanceof FreeSetEval))
             return false;
-        FreeSetEval e=(FreeSetEval)o;
-        return lhs.equals(e.lhs) && senv.equals(e.senv);
+        FreeSetEval e = (FreeSetEval)o;
+        return ref.equals(e.ref);
     }
 
     public int hashCode() {
-        return lhs.hashCode() ^ senv.hashCode();
+        return ref.hashCode();
     }
 
     public boolean visit(ExpressionVisitor v) {
-        return v.visit(lhs) && v.visit(senv);
+        return ref.visit(v);
     }
 }
 /*
