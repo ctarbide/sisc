@@ -19,48 +19,23 @@ public class PortValueWriter extends Util
 
     private boolean display;
 
-    private boolean handleSharing;
     private boolean vectorLengthPrefixing;
 
-    private Map shared;
-    private List visited;
-    private int count;
-
     public PortValueWriter(OutputPort port) {
-        this(port, false, false);
+        this(port, false);
     }
 
     public PortValueWriter(OutputPort port,
-                           boolean handleSharing,
                            boolean vectorLengthPrefixing) {
         this.port = port;
-        this.handleSharing = handleSharing;
         this.vectorLengthPrefixing = vectorLengthPrefixing;
-        if (handleSharing) {
-            shared = new HashMap(1);
-            visited = new LinkedList();
-            count = 0;
-        }
     }
 
-    private void displayOrWrite(Value v, boolean display)
+    protected void displayOrWrite(Value v, boolean display)
         throws IOException {
-
-        if (handleSharing) {
-            visit(v);
-            while(!visited.isEmpty()) {
-                ((Expression)visited.remove(0)).visit(this);
-            }
-        }
 
         this.display = display;
         append(v);
-
-        if (handleSharing) {
-            shared.clear();
-            visited.clear();
-            count = 0;
-        }
     }
 
     public void display(Value v) throws IOException {
@@ -71,35 +46,10 @@ public class PortValueWriter extends Util
         displayOrWrite(v, false);
     }
 
-    private static Integer seenMarker = new Integer(-1);
-    private static Integer sharedMarker = new Integer(-2);
-
     public void visit(ExpressionVisitee e) {
-        Object i = shared.get(e);
-        if (i == null) {
-            shared.put(e, seenMarker);
-            visited.add(e);
-        } else {
-            shared.put(e, sharedMarker);
-        }
     }
 
     public ValueWriter append(Value v) throws IOException {
-        if (handleSharing) {
-            Integer i = (Integer)shared.get(v);
-            if (i == sharedMarker) {
-                append('#');
-                int shareIdx = count++;
-                shared.put(v, new Integer(shareIdx));
-                append(Integer.toString(shareIdx));
-                append('=');
-            } else if (i != null && i != seenMarker) {
-                append('#');
-                append(i.toString());
-                append('#');
-                return this;
-            }
-        }
         if (display)
             v.display(this);
         else
@@ -124,9 +74,7 @@ public class PortValueWriter extends Util
     }
 
     public boolean isInlinable(Value v) {
-        if (!handleSharing) return true;
-        Object i = shared.get(v);
-        return (i == null || i == seenMarker);
+        return true;
     }
 
     public boolean vectorLengthPrefixing() {
