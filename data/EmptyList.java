@@ -20,11 +20,15 @@ public class EmptyList extends Pair implements Singleton {
     }
 
     public boolean valueEqual(Value o) {
-	return o instanceof EmptyList;
+        return o instanceof EmptyList;
+    }
+
+    public int valueHashCode() {
+        return 0x9abcdef0;
     }
 
     public int hashCode() {
-	return 0x9abcdef0;
+        return 0x9abcdef0;
     }
 
     public void serialize(Serializer s) throws IOException {
