@@ -9,7 +9,7 @@ import junit.framework.TestCase;
 
 /**
  * @author Marvin H. Sielenkemper
- * @version $Revision: 1.2 $
+ * @version $Revision: 1.3 $
  *
  * This class contains tests for the commonly used methods from
  * sisc.util.Util.
@@ -442,8 +442,8 @@ public class UtilTest extends TestCase
 
         assertNotSame(testee1, testee2);
         assertTrue(testee1.valueEqual(testee2));
-        assertSame(testee1.cdr, l2);
-        assertSame(testee1.cdr, testee2.cdr);
+        assertSame(testee1.cdr(), l2);
+        assertSame(testee1.cdr(), testee2.cdr());
     }
 
     /*
