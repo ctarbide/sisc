@@ -30,7 +30,7 @@
  * may use your version of this file under either the MPL or the
  * GPL.
  *
- * $Id: TestR5RS.java,v 1.4 2006/02/14 20:11:26 mradestock Exp $
+ * $Id: TestR5RS.java,v 1.5 2006/02/15 07:42:06 mradestock Exp $
  *
  */
 
@@ -66,13 +66,7 @@ public class TestR5RS
     protected void setUp()
         throws ClassNotFoundException
     {
-        AppContext ctx = new AppContext();
-        interpreter = Context.enter(ctx);
-
-        REPL.loadHeap(
-         interpreter,
-         REPL.findHeap(
-             null));
+        interpreter = Context.enter();
     }
 
     protected void tearDown()
