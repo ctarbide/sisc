@@ -1,5 +1,5 @@
 /*
- * $Id: Operation.java,v 1.2 2006/02/19 13:53:40 mradestock Exp $
+ * $Id: Operation.java,v 1.3 2006/02/26 20:56:24 mradestock Exp $
  */
 package sisc.modules.s2j;
 
@@ -73,7 +73,7 @@ public class Operation extends IndexedProcedure {
             switch(id) {
             case JAVA_SYNC:
                 synchronized(Util.jobj(f.vlr[0])) {
-                    Interpreter i=Context.enter(f);
+                    Interpreter i=Context.enter(f.dynenv);
                     try {
                         return i.eval(proc(f.vlr[1]), ZV);
                     } catch (SchemeException se) {
