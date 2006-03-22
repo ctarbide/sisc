@@ -1,5 +1,5 @@
 /*
- * $Id: Operation.java,v 1.4 2006/03/02 05:44:59 mradestock Exp $
+ * $Id: Operation.java,v 1.5 2006/03/22 19:25:38 scgmille Exp $
  */
 package sisc.modules.s2j;
 
@@ -31,7 +31,7 @@ public class Operation extends IndexedProcedure {
 
     public static class Index extends IndexedLibraryAdapter {
 
-        public Value construct(int id) {
+        public Value construct(Object context, int id) {
             return new Operation(id);
         }
 
