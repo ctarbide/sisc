@@ -1,6 +1,3 @@
-/*
- * $Id: Charset.java,v 1.3 2006/03/22 19:25:40 scgmille Exp $
- */
 package sisc.io;
 
 import java.io.ByteArrayInputStream;
