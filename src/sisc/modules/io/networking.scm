@@ -1,8 +1,8 @@
 ; Networking types
 
-(define <tcp-listen-socket> (make-type '|sisc.io.Networking$SchemeServerSocket|))
-(define <tcp-socket> (make-type '|sisc.io.Networking$SchemeTCPSocket|))
-(define <udp-socket> (make-type '|sisc.io.Networking$SchemeUDPSocket|))
+(define <tcp-listen-socket> (make-type '|sisc.modules.io.Networking$SchemeServerSocket|))
+(define <tcp-socket> (make-type '|sisc.modules.io.Networking$SchemeTCPSocket|))
+(define <udp-socket> (make-type '|sisc.modules.io.Networking$SchemeUDPSocket|))
 
 ; Socket constructors
 (define open-socket-input-port
@@ -20,3 +20,6 @@
 (define open-binary-socket-output-port
   (make-wrapped-constructor <native-output-port>
                             _open-binary-socket-output-port))
+
+(define (make-ssl-socket sock host port . autoclose)
+  (_make-ssl-socket sock host port (or (null? autoclose) (car autoclose))))
