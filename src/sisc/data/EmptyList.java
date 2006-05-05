@@ -8,10 +8,11 @@ import sisc.util.ExpressionVisitor;
 
 public class EmptyList extends Pair implements Singleton {
     public static EmptyList EMPTYLIST=new EmptyList();
-
+    public static Nothing NOTHING=new Nothing();
+    
     static {
-        EMPTYLIST.setCar(EMPTYLIST);
-        EMPTYLIST.setCdr(EMPTYLIST);
+        EMPTYLIST.setCar(NOTHING);
+        EMPTYLIST.setCdr(NOTHING);
     }
 
     public EmptyList() {}
