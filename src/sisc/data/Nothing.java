@@ -1,5 +1,5 @@
 /*
- * $Id: Nothing.java,v 1.2 2006/05/15 14:26:29 scgmille Exp $
+ * $Id: Nothing.java,v 1.3 2006/05/15 20:37:23 scgmille Exp $
  */
 package sisc.data;
 
@@ -18,7 +18,6 @@ public class Nothing extends Value implements Singleton {
         return false;
     }
     
-    @Override
     public void display(ValueWriter w) throws IOException {
         w.append("#<nothing>"); 
     }
