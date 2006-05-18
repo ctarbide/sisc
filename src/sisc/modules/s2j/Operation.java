@@ -1,5 +1,5 @@
 /*
- * $Id: Operation.java,v 1.5 2006/03/22 19:25:38 scgmille Exp $
+ * $Id: Operation.java,v 1.6 2006/05/18 12:03:23 mradestock Exp $
  */
 package sisc.modules.s2j;
 
@@ -43,6 +43,18 @@ public class Operation extends IndexedProcedure {
             define("java/proxy-class", JAVA_PROXY_CLASS);
             define("java/invoke-constructor", JAVA_INVOKE_CONSTRUCTOR);
             define("java/invoke-method", JAVA_INVOKE_METHOD);
+        }
+    }
+    
+    private static void processTargetException(Interpreter f,
+                                               Throwable e)
+        throws ContinuationException {
+
+        if (e instanceof Util.SchemeInvocationException) {
+            throwNestedPrimException(liMessage(Util.S2JB, "invocationtargetex"),
+                                     ((Util.SchemeInvocationException)e).schemeException);
+        } else {
+            error(f, Util.makeJObj(e, Throwable.class));
         }
     }
 
@@ -89,7 +101,7 @@ public class Operation extends IndexedProcedure {
                     return Util.makeJObj(invokeConstructor(jc, Util.pairToObjects(pair(f.vlr[1]))),
                                          jc.getDeclaringClass());
                 } catch (InvocationTargetException e) {
-                    error(f, Util.makeJObj(e.getTargetException(), Throwable.class));
+                    processTargetException(f, e.getTargetException());
                 }
             default: break SIZESWITCH;
             }
@@ -101,7 +113,7 @@ public class Operation extends IndexedProcedure {
                     return Util.makeJObj(invokeMethod(jm, Util.jobj(f.vlr[1]), Util.pairToObjects(pair(f.vlr[2]))),
                                          jm.getReturnType());
                 } catch (InvocationTargetException e) {
-                    error(f, Util.makeJObj(e.getTargetException(), Throwable.class));
+                    processTargetException(f, e.getTargetException());
                 }
             default: break SIZESWITCH;
             }
