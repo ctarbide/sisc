@@ -1,6 +1,3 @@
-/*
- * $Id: OptimisticExpression.java,v 1.5 2005/03/29 17:04:34 scgmille Exp $
- */
 package sisc.exprs.fp;
 
 /**

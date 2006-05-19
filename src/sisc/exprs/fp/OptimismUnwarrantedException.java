@@ -1,6 +1,3 @@
-/*
- * $Id: OptimismUnwarrantedException.java,v 1.2 2004/12/01 20:33:07 scgmille Exp $
- */
 package sisc.exprs.fp;
 
 /**

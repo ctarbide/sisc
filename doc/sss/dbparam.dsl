@@ -4,8 +4,6 @@
 <style-specification>
 <style-specification-body>
 
-;; $Id: dbparam.dsl,v 1.1 2002/07/03 00:35:03 scgmille Exp $
-;;
 ;; This file is part of the Modular DocBook Stylesheet distribution.
 ;; See ../README or http://nwalsh.com/docbook/dsssl/
 ;;
@@ -18,7 +16,7 @@
 ;; <subtitle>Part of the Modular DocBook Stylesheet distribution</subtitle>
 ;; <author><firstname>Norman</firstname><surname>Walsh</surname>
 ;; </author>
-;; <edition>$Revision: 1.1 $</edition>
+;; <edition>$Revision: 1.2 $</edition>
 ;; <copyright><year>1997</year><year>1998</year><year>1999</year>
 ;; <holder>Norman Walsh</holder></copyright>
 ;; <legalnotice>

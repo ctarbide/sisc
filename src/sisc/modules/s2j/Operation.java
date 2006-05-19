@@ -1,6 +1,3 @@
-/*
- * $Id: Operation.java,v 1.6 2006/05/18 12:03:23 mradestock Exp $
- */
 package sisc.modules.s2j;
 
 import java.lang.reflect.Constructor;

@@ -1,6 +1,3 @@
-/*
- * $Id: CommonIndexedProcedure.java,v 1.2 2006/03/22 19:25:39 scgmille Exp $
- */
 package sisc.nativefun;
 
 import sisc.data.Value;

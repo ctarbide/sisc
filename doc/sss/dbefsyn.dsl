@@ -1,5 +1,3 @@
-;; $Id: dbefsyn.dsl,v 1.3 2002/07/09 06:46:16 scgmille Exp $
-;;
 ;; This file is part of the Modular DocBook Stylesheet distribution.
 ;; See ../README or http://www.berkshire.net/~norm/dsssl/
 ;;

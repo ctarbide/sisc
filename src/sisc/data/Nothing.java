@@ -1,6 +1,3 @@
-/*
- * $Id: Nothing.java,v 1.3 2006/05/15 20:37:23 scgmille Exp $
- */
 package sisc.data;
 
 import java.io.IOException;

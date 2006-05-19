@@ -1,6 +1,3 @@
-/*
- * $Id: OptimisticHost.java,v 1.4 2005/08/12 20:07:56 scgmille Exp $
- */
 package sisc.exprs.fp;
 
 import sisc.data.Expression;

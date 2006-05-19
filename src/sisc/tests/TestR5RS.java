@@ -29,9 +29,6 @@
  * the GPL.  If you do not delete the provisions above, a recipient
  * may use your version of this file under either the MPL or the
  * GPL.
- *
- * $Id: TestR5RS.java,v 1.5 2006/02/15 07:42:06 mradestock Exp $
- *
  */
 
 package sisc.tests;
