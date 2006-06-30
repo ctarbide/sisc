@@ -9,7 +9,7 @@ import junit.framework.TestCase;
 
 /**
  * @author Marvin H. Sielenkemper
- * @version $Revision: 1.3 $
+ * @version $Revision: 1.4 $
  *
  * This class contains tests for the commonly used methods from
  * sisc.util.Util.
@@ -562,7 +562,7 @@ public class UtilTest extends TestCase
  * The Original Code is the Second Interpreter of Scheme Code (SISC).
  * 
  * The Initial Developer of the Original Code is Scott G. Miller.
- * Portions created by Scott G. Miller are Copyright (C) 2000-2001
+ * Portions created by Scott G. Miller are Copyright (C) 2000-2006
  * Scott G. Miller.  All Rights Reserved.
  * 
  * Contributor(s):
