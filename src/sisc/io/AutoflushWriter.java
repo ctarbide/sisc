@@ -1,31 +1,36 @@
+/*
+ * $Id: AutoflushWriter.java,v 1.2 2006/07/05 22:07:46 scgmille Exp $
+ */
 package sisc.io;
 
+import java.io.FilterWriter;
 import java.io.IOException;
-import java.io.InputStream;
+import java.io.Writer;
 
-import sisc.data.Value;
-import sisc.interpreter.AppContext;
-import sisc.ser.StreamDeserializer;
+public class AutoflushWriter extends FilterWriter {
 
-public class DeserializerPort
-    extends StreamInputPort
-    implements SerialInputPort {
+    public AutoflushWriter(Writer out) {
+        super(out);
+    }
 
-    public StreamDeserializer deserializer;
+    public void write(int c) throws IOException{
+        super.write(c);
+        flush();
+    }
     
-    public DeserializerPort(AppContext ctx, InputStream in)
-        throws IOException {
-
-        super(in);
-        deserializer=new StreamDeserializer(ctx, in);
+    public void write(String str, int offset, int length) throws IOException {
+        super.write(str, offset, length);
+        flush();
     }
-
-    public Value readSer() throws IOException {
-        return readSerHelper();
+    
+    public void write(char[] buffer) throws IOException {
+        super.write(buffer);
+        flush();
     }
-
-    protected Value readSerHelper() throws IOException {
-        return (Value)deserializer.deser();
+    
+    public void write(char[] buffer, int offset, int length) throws IOException {
+        super.write(buffer, offset, length);
+        flush();
     }
 }
 /*

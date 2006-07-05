@@ -1,41 +1,62 @@
-package sisc.io;
+/*
+ * $Id: SchemeWriter.java,v 1.2 2006/07/05 22:07:50 scgmille Exp $
+ */
+package sisc.io.custom;
 
-import java.io.*;
+import java.io.IOException;
+import java.io.Writer;
 
-public class WriterOutputPort extends AutoflushOutputPort {
+import sisc.data.Pair;
+import sisc.data.Procedure;
+import sisc.data.Quantity;
+import sisc.data.SchemeCharacter;
+import sisc.data.SchemeString;
+import sisc.data.Value;
+import sisc.util.Util;
 
-    protected Writer out;
+public class SchemeWriter extends Writer implements CustomPortProxy {
 
-    public WriterOutputPort(OutputStream out,
-                            Charset encoding,
-                            boolean aflush) {
-        this(new BufferedWriter(encoding.newOutputStreamWriter(out)), aflush);
+    Procedure write, writeString, flush, close;
+    
+    public SchemeWriter(Procedure write, Procedure writeBlock, Procedure flush, Procedure close) {
+        this.write=write;
+        this.writeString=writeBlock;
+        this.flush=flush;
+        this.close=close;
     }
     
-    public WriterOutputPort(Writer out, boolean aflush) {
-        super(aflush);
-        this.out=out;
+    Value host;
+
+    public Value getHost() {
+    	return host;
     }
 
-    public Writer getWriter() {
-        return out;
+    public void setHost(Value host) {
+    	this.host = host;
     }
 
-    protected void writeHelper(char v) throws IOException {
-        out.write(v);
+    public Pair getProcs() {
+    	return Util.list(write, writeString, flush, close);
     }
 
-    protected void writeHelper(String s) throws IOException {
-        out.write(s);
+    public void write(int c) throws IOException {
+        IOUtils.bridge(write, new Value[] {
+        		getHost(),
+        		new SchemeCharacter((char)c)});
     }
-
+    
+    public void write(char[] b, int offset, int length) throws IOException {
+        IOUtils.bridge(writeString, new Value[] {
+        		getHost(),
+               new SchemeString(new String(b)), Quantity.valueOf(offset), Quantity.valueOf(length)});         
+    }
+    
     public void flush() throws IOException {
-        out.flush();
+        IOUtils.bridge(flush, getHost());
     }
 
     public void close() throws IOException {
-        flush();
-        out.close();
+        IOUtils.bridge(close, getHost());
     }
 }
 /*

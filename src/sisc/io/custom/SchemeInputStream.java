@@ -1,48 +1,56 @@
-package sisc.io;
+package sisc.io.custom;
 
 import java.io.IOException;
 import java.io.InputStream;
 
-public class StreamInputPort
-    extends PushbackInputPort
-    implements BinaryInputPort {
+import sisc.data.Pair;
+import sisc.data.Procedure;
+import sisc.data.Quantity;
+import sisc.data.Value;
+import sisc.modules.io.Buffer;
+import sisc.util.Util;
 
-    public InputStream in;
+public class SchemeInputStream extends InputStream implements CustomPortProxy {
 
-    public StreamInputPort(InputStream in) {
-        this.in=in;
+    Procedure read, readBlock, available, close;
+    
+    public SchemeInputStream(Procedure read, Procedure readBlock, Procedure available, Procedure close) {
+        this.read=read;
+        this.readBlock=readBlock;
+        this.available=available;
+        this.close=close;
     }
 
-    public InputStream getInputStream() {
-        return in;
+    public int read() throws IOException {
+        return Util.num(IOUtils.bridge(read, getHost())).intValue();
     }
-
-    public int readHelper() throws IOException {
-        return in.read();
+    
+    public int read(byte[] b, int offset, int length) throws IOException {
+        return Util.num(IOUtils.bridge(readBlock, 
+                new Value[] {getHost(), new Buffer(b), Quantity.valueOf(offset), Quantity.valueOf(length)})) 
+                .intValue();        
     }
-
-    public boolean ready() throws IOException {
-        return in.available()>0;
-    }
-
-    public int read(byte[] buff, int offs, 
-                    int count) throws IOException {
-        if (pushback!=-1) {
-            buff[offs]=(byte)pushback;
-            pushback=-1;
-            count--;
-            offs++;
-        }
-        return readHelper(buff, offs, count);
-    }
-
-    public int readHelper(byte[] buff, int offs, 
-                          int count) throws IOException {
-        return in.read(buff, offs, count);
+    
+    public int available() throws IOException {
+        return Util.num(IOUtils.bridge(available, getHost())).intValue();        
     }
 
     public void close() throws IOException {
-        in.close();
+        IOUtils.bridge(close, getHost());
+    }
+
+    public Pair getProcs() {
+    	return Util.list(read, readBlock, available, close);
+    }
+
+    Value host;
+
+    public Value getHost() {
+    	return host;
+    }
+
+    public void setHost(Value host) {
+    	this.host = host;
     }
 }
 /*

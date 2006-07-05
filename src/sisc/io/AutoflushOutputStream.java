@@ -1,12 +1,31 @@
+/*
+ * $Id: AutoflushOutputStream.java,v 1.2 2006/07/05 22:07:45 scgmille Exp $
+ */
 package sisc.io;
 
+import java.io.FilterOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 
-import sisc.data.Value;
+public class AutoflushOutputStream extends FilterOutputStream {
 
-public interface SerialOutputPort extends BinaryOutputPort {
+    public AutoflushOutputStream(OutputStream out) {
+        super(out);
+    }
 
-    void writeSer(Value v) throws IOException;
+    public void write(byte[] b) throws IOException {
+        write(b, 0, b.length);
+    }
+
+    public void write(byte[] b, int offset, int length) throws IOException {
+        super.write(b, offset, length);
+        flush();
+    }
+    
+    public void write(int b) throws IOException {
+        super.write(b);
+        flush();
+    }
 }
 /*
  * The contents of this file are subject to the Mozilla Public

@@ -1,15 +1,32 @@
-package sisc.data;
+package sisc.io.custom;
 
-import java.io.IOException;
-import sisc.data.NamedValue;
-import sisc.io.InputPort;
-import sisc.io.ValueWriter;
+import java.io.Writer;
 
-public abstract class SchemeInputPort extends Value
-    implements InputPort, NamedValue {
+import sisc.data.SchemeCharacterOutputPort;
+import sisc.data.Value;
 
-    public void display(ValueWriter w) throws IOException {
-        displayNamedOpaque(w, "native-input-port");
+public class CustomCharacterOutputPort extends SchemeCharacterOutputPort implements CustomPort {
+
+    protected SchemeWriter schemeWriter;
+    
+    public CustomCharacterOutputPort(Writer w, SchemeWriter schemeWriter) {
+        super(w);
+        this.schemeWriter=schemeWriter;
+        schemeWriter.setHost(this);
+    }
+    
+    protected Value portLocal=VOID;
+    
+    public void setPortLocal(Value local) {    	
+    	portLocal=local;    	
+    }
+    
+    public Value getPortLocal() {
+    	return portLocal;
+    }    
+
+    public CustomPortProxy getProxy() {
+    	return schemeWriter;
     }
 }
 /*

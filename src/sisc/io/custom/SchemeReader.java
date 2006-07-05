@@ -1,34 +1,64 @@
-package sisc.io;
+/*
+ * $Id: SchemeReader.java,v 1.2 2006/07/05 22:07:50 scgmille Exp $
+ */
+package sisc.io.custom;
 
-import java.io.*;
-import sisc.data.SchemeInputPort;
+import java.io.IOException;
+import java.io.Reader;
 
-public abstract class PushbackInputPort extends SchemeInputPort {
+import sisc.data.Pair;
+import sisc.data.Procedure;
+import sisc.data.Quantity;
+import sisc.data.SchemeString;
+import sisc.data.Value;
+import sisc.util.Util;
 
-    protected int pushback = -1;
+public class SchemeReader extends Reader implements CustomPortProxy {
 
-    public PushbackInputPort() {
+    Procedure read, readString, ready, close;
+    
+    public SchemeReader(Procedure read, Procedure readString, Procedure ready, Procedure close) {
+        this.read=read;
+        this.readString=readString;
+        this.ready=ready;
+        this.close=close;
+    }
+
+    Value host;
+
+    public Value getHost() {
+    	return host;
+    }
+
+    public void setHost(Value host) {
+    	this.host = host;
+    }
+
+    public Pair getProcs() {
+    	return Util.list(read, readString, ready, close);
     }
 
     public int read() throws IOException {
-        int c=pushback;
-        if (pushback!=-1)
-            pushback=-1;
-        else 
-            c=readHelper();
-
-        if (c==-1)
-            throw new EOFException();
-
-        return c;
+        return Util.num(IOUtils.bridge(read, getHost())).intValue();
+    }
+    
+    public int read(char[] buffer, int offset, int length) throws IOException {
+        return Util.num(IOUtils.bridge(readString,  
+                new Value[] {
+        			getHost(), 
+        			new SchemeString(buffer), 
+        			Quantity.valueOf(offset), 
+        			Quantity.valueOf(length)})) 
+                .intValue();        
+    }
+    
+    public boolean ready() throws IOException {
+        return Util.truth(IOUtils.bridge(ready, getHost()));        
     }
 
-    protected abstract int readHelper() throws IOException;
-
-    public void pushback(int c) {
-        pushback=c;
+    public void close() throws IOException {
+        IOUtils.bridge(close, getHost());
     }
-
 }
 /*
  * The contents of this file are subject to the Mozilla Public

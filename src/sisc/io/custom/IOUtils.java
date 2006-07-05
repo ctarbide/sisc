@@ -1,60 +1,34 @@
-package sisc.io;
+/*
+ * $Id: IOUtils.java,v 1.2 2006/07/05 22:07:50 scgmille Exp $
+ */
+package sisc.io.custom;
 
 import java.io.IOException;
-import java.io.OutputStream;
 
+import sisc.data.Procedure;
+import sisc.data.Value;
+import sisc.interpreter.Context;
+import sisc.interpreter.Interpreter;
+import sisc.interpreter.SchemeException;
+import sisc.modules.io.IO;
 import sisc.util.Util;
 
-public class StreamOutputPort
-    extends AutoflushOutputPort
-    implements BinaryOutputPort {
+public abstract class IOUtils {
 
-    public OutputStream out;
-    
-    public StreamOutputPort(OutputStream out, boolean aflush) {
-        super(aflush);
-        this.out=out;
-    }
-
-    public OutputStream getOutputStream() {
-        return out;
-    }
-
-    public void write(int b) throws IOException {
-        writeHelper(b);
-        if (autoflush) flush();
-    }
-    
-    public void write(byte[] b, int offset, int length) throws IOException {
-        writeHelper(b, offset, length);
-        if (autoflush) flush();
+    public static Value bridge(Procedure proc, Value[] args) throws IOException {
+        Interpreter r=Context.enter();
+        try {
+            return r.eval(proc, args);
+        } catch (SchemeException e) {
+        	Procedure.throwNestedPrimException(Util.liMessage(IO.IOB, "customporterror", e.getMessageText()), e);
+        	return Util.VOID;
+        } finally {
+            Context.exit();
+        }
     }
 
-    protected void writeHelper(char v) throws IOException {
-        System.err.println(Util.warn("charoponbinport", synopsis()));
-        out.write(v);
-    }
-
-    protected void writeHelper(String s) throws IOException {
-        System.err.println(Util.warn("charoponbinport", synopsis()));
-        out.write(s.getBytes(Util.getDefaultCharacterSet().getName()));
-    }
-
-    protected void writeHelper(int b) throws IOException {
-        out.write(b);
-    }
-
-    protected void writeHelper(byte[] b, int offset, int length)
-    throws IOException {
-        out.write(b, offset, length);
-    }
-    public void flush() throws IOException {
-        out.flush();
-    }
-
-    public void close() throws IOException {
-        flush();
-        out.close();
+    public static Value bridge(Procedure proc, Value v) throws IOException {
+    	return bridge(proc, new Value[] {v});
     }
 }
 /*

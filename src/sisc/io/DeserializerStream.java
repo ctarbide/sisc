@@ -1,42 +1,29 @@
 package sisc.io;
 
+import java.io.FilterInputStream;
 import java.io.IOException;
-import java.io.OutputStream;
+import java.io.InputStream;
 
 import sisc.data.Value;
 import sisc.interpreter.AppContext;
-import sisc.ser.StreamSerializer;
+import sisc.ser.StreamDeserializer;
 
-public class SerializerPort
-    extends StreamOutputPort
-    implements SerialOutputPort {
+public class DeserializerStream
+    extends FilterInputStream implements SerialInputStream {
 
-    public StreamSerializer serializer;
+    public StreamDeserializer deserializer;
     
-    public SerializerPort(AppContext ctx, OutputStream out, boolean aflush)
+    public DeserializerStream(AppContext ctx, InputStream in)
         throws IOException {
-        super(out, aflush);
-        serializer=new StreamSerializer(ctx, out);
+
+        super(in);
+        deserializer=new StreamDeserializer(ctx, in);
     }
 
-    public void writeSer(Value v) throws IOException {
-        writeSerHelper(v);
-        if (autoflush) flush();
+    public Value readSer() throws IOException {
+        return (Value)deserializer.deser();
     }
 
-    protected void writeSerHelper(Value v) throws IOException {
-        serializer.serialize(v);
-    }
-    
-    public void flush() throws IOException {
-        serializer.flush();
-        super.flush();
-    }
-
-    public void close() throws IOException {
-        serializer.close();
-        super.close();
-    }
 }
 /*
  * The contents of this file are subject to the Mozilla Public

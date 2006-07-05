@@ -2,9 +2,11 @@ package sisc.io;
 
 import java.io.IOException;
 
-public interface BinaryInputPort extends InputPort {
+import sisc.data.Value;
 
-    int read(byte[] buff, int offs, int count) throws IOException;
+public interface SerialInputStream {
+
+    Value readSer() throws IOException;
 }
 /*
  * The contents of this file are subject to the Mozilla Public

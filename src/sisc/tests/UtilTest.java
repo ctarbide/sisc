@@ -9,7 +9,7 @@ import junit.framework.TestCase;
 
 /**
  * @author Marvin H. Sielenkemper
- * @version $Revision: 1.4 $
+ * @version $Revision: 1.5 $
  *
  * This class contains tests for the commonly used methods from
  * sisc.util.Util.

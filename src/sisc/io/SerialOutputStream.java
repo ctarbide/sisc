@@ -1,30 +1,12 @@
 package sisc.io;
 
-import sisc.data.SchemeOutputPort;
 import java.io.IOException;
 
-public abstract class AutoflushOutputPort extends SchemeOutputPort {
+import sisc.data.Value;
 
-    protected boolean autoflush;
+public interface SerialOutputStream {
 
-    public AutoflushOutputPort(boolean a) {
-        autoflush=a;
-    }
-
-    public void write(char v) throws IOException {
-        writeHelper(v);
-        if (autoflush) flush();
-    }
-
-    public void write(String s) throws IOException {
-        writeHelper(s);
-        if (autoflush) flush();
-    }
-
-    public abstract void flush() throws IOException;
-
-    protected abstract void writeHelper(char v) throws IOException;
-    protected abstract void writeHelper(String v) throws IOException;
+    void writeSer(Value v) throws IOException;
 }
 /*
  * The contents of this file are subject to the Mozilla Public

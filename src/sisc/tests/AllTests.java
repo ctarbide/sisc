@@ -5,7 +5,7 @@ import junit.framework.TestSuite;
 
 /**
  * @author Marvin H. Sielenkemper
- * @version $Revision: 1.2 $
+ * @version $Revision: 1.3 $
  *
  * This class contains the tests suite for Sisc.
  * 
