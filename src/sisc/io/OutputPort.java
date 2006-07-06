@@ -1,6 +1,3 @@
-/*
- * $Id: OutputPort.java,v 1.5 2006/07/05 22:07:46 scgmille Exp $
- */
 package sisc.io;
 
 import java.io.IOException;

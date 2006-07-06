@@ -1,6 +1,3 @@
-/*
- * $Id: SchemeOutputStream.java,v 1.2 2006/07/05 22:07:50 scgmille Exp $
- */
 package sisc.io.custom;
 
 import java.io.IOException;

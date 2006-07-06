@@ -1,6 +1,3 @@
-/*
- * $Id: InputPort.java,v 1.6 2006/07/05 22:07:45 scgmille Exp $
- */
 package sisc.io;
 
 import java.io.IOException;

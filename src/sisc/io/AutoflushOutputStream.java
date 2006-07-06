@@ -1,6 +1,3 @@
-/*
- * $Id: AutoflushOutputStream.java,v 1.2 2006/07/05 22:07:45 scgmille Exp $
- */
 package sisc.io;
 
 import java.io.FilterOutputStream;
