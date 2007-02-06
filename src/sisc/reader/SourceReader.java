@@ -1,5 +1,5 @@
 /*
- * $Id: SourceReader.java,v 1.2 2006/07/05 22:07:51 scgmille Exp $
+ * $Id: SourceReader.java,v 1.3 2007/02/06 18:45:37 scgmille Exp $
  */
 package sisc.reader;
 
@@ -88,7 +88,7 @@ public class SourceReader extends PushbackReader {
  * The Original Code is the Second Interpreter of Scheme Code (SISC).
  * 
  * The Initial Developer of the Original Code is Scott G. Miller.
- * Portions created by Scott G. Miller are Copyright (C) 2000-2006
+ * Portions created by Scott G. Miller are Copyright (C) 2000-2007
  * Scott G. Miller.  All Rights Reserved.
  * 
  * Contributor(s):
